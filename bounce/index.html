@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouncing text overlay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="top">
+  <a href="../">OBS overlays</a> / <b>Bouncing text</b>
+</header>
+
+<main class="editor">
+  <form id="form" class="controls" autocomplete="off">
+    <fieldset>
+      <legend>Presets</legend>
+      <div class="row wrap" id="presets"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Text</legend>
+      <label>Text <span class="hint">Enter for a new line</span>
+        <textarea data-k="t" rows="2"></textarea></label>
+      <label>Font <select data-k="f" id="font"></select></label>
+      <div class="row">
+        <label>Size <input data-k="s" type="number" min="8" max="600"></label>
+        <label>Weight <select data-k="w">
+          <option value="400">Regular</option><option value="700">Bold</option><option value="900">Black</option>
+        </select></label>
+        <label>Spacing <input data-k="ls" type="number" min="-20" max="80"></label>
+      </div>
+      <div class="row">
+        <label>Colour <input data-k="c" type="color"></label>
+        <label class="check"><input data-k="i" type="checkbox"> Italic</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Style</legend>
+      <div class="row">
+        <label>Outline <input data-k="sw" type="number" min="0" max="30"></label>
+        <label>Outline colour <input data-k="sc" type="color"></label>
+      </div>
+      <div class="row">
+        <label>Glow <input data-k="gl" type="number" min="0" max="80"></label>
+        <label class="check"><input data-k="ds" type="checkbox"> Drop shadow</label>
+      </div>
+      <div class="row">
+        <label class="check"><input id="hasBox" type="checkbox"> Background box</label>
+        <label>Box colour <input id="boxColor" type="color" value="#000000"></label>
+        <label>Opacity % <input data-k="bo" type="number" min="0" max="100"></label>
+      </div>
+      <div class="row">
+        <label>Padding <input data-k="pd" type="number" min="0" max="200"></label>
+        <label>Radius <input data-k="rd" type="number" min="0" max="200"></label>
+        <label>Border <input data-k="bb" type="number" min="0" max="30"></label>
+      </div>
+      <label>Effect <select data-k="fx" id="effect"></select></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Motion</legend>
+      <label>Speed <span class="hint"><output id="spOut"></output> px/s</span>
+        <input data-k="sp" type="range" min="20" max="1500" step="10"></label>
+      <label>Corner magnet <span class="hint"><output id="mgOut"></output> px. 0 is honest physics; higher bends near misses into corners</span>
+        <input data-k="mg" type="range" min="0" max="300" step="5"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>On every bounce</legend>
+      <div class="row">
+        <label>Colour change <select data-k="bc">
+          <option value="off">Off</option><option value="cycle">Next in palette</option><option value="random">Random from palette</option>
+        </select></label>
+        <label>Applies to <select data-k="ct">
+          <option value="text">Text</option><option value="box">Box</option><option value="both">Both</option>
+        </select></label>
+      </div>
+      <label>Palette <select id="palette"></select></label>
+      <div class="swatches" id="swatches"></div>
+      <label id="customWrap">Custom colours <span class="hint">hex codes separated by spaces</span>
+        <input id="customPal" type="text" placeholder="ff0000 00ff00 0000ff"></label>
+      <div class="row">
+        <label class="check"><input data-k="sq" type="checkbox"> Squash</label>
+        <label class="check"><input data-k="bp" type="checkbox"> Sparks</label>
+      </div>
+      <details>
+        <summary>Switch font on bounce <span class="hint" id="bfCount"></span></summary>
+        <div class="checks" id="bf"></div>
+      </details>
+      <details>
+        <summary>Switch effect on bounce <span class="hint" id="beCount"></span></summary>
+        <div class="checks" id="be"></div>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>Perfect corner</legend>
+      <div class="checks" id="ce"></div>
+      <label>Message <input data-k="cm" type="text" maxlength="40"></label>
+      <div class="row">
+        <label class="check"><input data-k="cc" type="checkbox"> Corner counter</label>
+        <label>Sound % <input data-k="vol" type="number" min="0" max="100"></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="preview">
+    <div class="toolbar">
+      <label>Canvas <select id="canvas">
+        <option value="1920x1080">1920 × 1080</option>
+        <option value="1280x720">1280 × 720</option>
+        <option value="2560x1440">2560 × 1440</option>
+        <option value="1080x1920">1080 × 1920 (vertical)</option>
+      </select></label>
+      <label>Backdrop <select id="backdrop">
+        <option value="game">Game-ish</option>
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="checker">Transparent</option>
+      </select></label>
+      <span class="spacer"></span>
+      <button type="button" id="bounce">Test bounce</button>
+      <button type="button" id="corner">Test corner</button>
+      <button type="button" id="aim">Aim for a corner</button>
+      <button type="button" id="restart">Restart</button>
+    </div>
+    <div class="frame" id="frame"><div id="stage"></div></div>
+    <p class="stats" id="stats"></p>
+
+    <div class="out">
+      <label>Browser source URL
+        <div class="row">
+          <input id="url" type="text" readonly>
+          <button type="button" id="copy" class="primary">Copy</button>
+          <a id="open" class="button" target="_blank" rel="noopener">Open</a>
+        </div>
+      </label>
+      <ol class="steps">
+        <li>In OBS, add a <b>Browser</b> source and paste the URL.</li>
+        <li>Set width and height to your canvas size (<span id="canvasText">1920 × 1080</span>). The text bounces off the edges of the source.</li>
+        <li>Leave custom CSS as is; the page background is already transparent.</li>
+        <li>For corner sounds, tick <b>Control audio via OBS</b> in the source settings.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="editor.js"></script>
+</body>
+</html>
