@@ -75,7 +75,7 @@ details summary { cursor: pointer; color: var(--text); font-size: 13px; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-bottom: 12px; }
 .toolbar label { width: 170px; }
 .spacer { flex: 1; }
-.frame { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 6px; margin: 0 auto; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 6px; margin: 0 auto; }
 #stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .frame[data-bg=dark] { background: #000; }
 .frame[data-bg=light] { background: #f2f2f2; }
@@ -86,7 +86,7 @@ details summary { cursor: pointer; color: var(--text); font-size: 13px; }
     linear-gradient(to top, #5a6b78 0 40%, transparent 40%),
     linear-gradient(#6d8fae, #b9c9d4);
 }
-.stats { color: var(--muted); font-size: 12px; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+.stats { color: var(--muted); font-size: 12px; margin: 6px 0 0; min-height: 1.5em; font-variant-numeric: tabular-nums; } /* a line kept for it before the script writes it */
 .out { margin-top: 16px; max-width: 900px; }
 .out > label { color: var(--text); font-weight: 600; }
 .out .row input { font-family: ui-monospace, monospace; font-size: 12px; }
