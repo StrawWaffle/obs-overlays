@@ -61,8 +61,8 @@ button, .button {
   transition: border-color .15s, background .15s; white-space: nowrap;
 }
 button:hover, .button:hover { border-color: var(--muted); }
-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-button.primary:hover { background: var(--accent-hover); }
+button.primary { background: #36835e; border-color: #36835e; color: #fff; } /* deeper than the accent, for 4.6:1 with white */
+button.primary:hover { background: #2d6f50; border-color: #2d6f50; }
 
 details summary { cursor: pointer; color: var(--text); font-size: 13px; }
 .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding-top: 8px; }
